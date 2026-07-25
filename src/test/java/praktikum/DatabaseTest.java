@@ -6,6 +6,7 @@ import org.junit.Test;
 
 public class DatabaseTest {
     Database database;
+
     @Before
     public void setDatabase() {
         database = new Database();
