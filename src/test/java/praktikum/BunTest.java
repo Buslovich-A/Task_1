@@ -23,6 +23,6 @@ public class BunTest {
     public void getPriceReturnPrice() {
         float expectedResult = 2.5f;
         float actualResult = bun.getPrice();
-        assertEquals(expectedResult, actualResult);
+        assertEquals(expectedResult, actualResult, 0.0f);
     }
 }

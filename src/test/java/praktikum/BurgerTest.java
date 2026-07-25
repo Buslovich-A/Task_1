@@ -60,7 +60,7 @@ public class BurgerTest {
         burger.addIngredient(ingredient);
         Mockito.when(bun.getPrice()).thenReturn(100.00f);
         Mockito.when(ingredient.getPrice()).thenReturn(50.00f);
-        Assert.assertEquals(250.00f, burger.getPrice());
+        Assert.assertEquals(250.00f, burger.getPrice(), 0.0f);
     }
 
     @Test
@@ -72,8 +72,8 @@ public class BurgerTest {
         Mockito.when(ingredient.getName()).thenReturn("chili");
         Mockito.when(bun.getPrice()).thenReturn(100.00f);
         Mockito.when(ingredient.getPrice()).thenReturn(50.00f);
-        String expectedResult = String.format("(==== bun-test-name ====)" + "\n" + "= sauce chili =" + "\n"
-                + "(==== bun-test-name ====)" + "\n" + "\n" + "Price: 250.000000" + "\n" );
+        String expectedResult = String.format("(==== %s ====)%n" + "= %s %s =%n" + "(==== %s ====)%n" + "%nPrice: %f%n",
+                "bun-test-name", "sauce", "chili", "bun-test-name", 250.00f);
         Assert.assertEquals(expectedResult, burger.getReceipt());
     }
 

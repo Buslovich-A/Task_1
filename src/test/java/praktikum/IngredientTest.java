@@ -41,7 +41,7 @@ public class IngredientTest {
     public void getPriceReturnPrice() {
         Ingredient ingredient = new Ingredient(ingredientType, name, price);
         float actual = ingredient.getPrice();
-        assertEquals(price, actual);
+        assertEquals(price, actual, 0.0f);
     }
 
     @Test
