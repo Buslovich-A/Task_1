@@ -1,15 +1,32 @@
 package praktikum;
 
-import org.junit.Assert;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
+import static org.junit.Assert.assertEquals;
 
+@RunWith(Parameterized.class)
 public class IngredientTypeTest {
+
+    private final String enumType;
+    private final IngredientType expectedType;
+
+    public IngredientTypeTest(String enumType, IngredientType expectedType) {
+        this.enumType = enumType;
+        this.expectedType = expectedType;
+    }
+
+    @Parameterized.Parameters
+    public static Object[][] ingredientTypeTestData() {
+        return new Object[][] {
+                {"SAUCE", IngredientType.SAUCE},
+                {"FILLING", IngredientType.FILLING}
+        };
+    }
 
     @Test
     public void checkIngredientTypeValues() {
-        String sauce = "SAUCE";
-        String filling = "FILLING";
-        Assert.assertEquals( IngredientType.SAUCE, IngredientType.valueOf(sauce));
-        Assert.assertEquals( IngredientType.FILLING, IngredientType.valueOf(filling));
+        assertEquals(expectedType, IngredientType.valueOf(enumType));
     }
+
 }

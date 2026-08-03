@@ -18,6 +18,9 @@ public class BurgerTest {
     @Mock
     Ingredient ingredient;
 
+    @Mock
+    Ingredient ingredient2;
+
     @Before
     public void setBurger() {
         burger = new Burger();
@@ -31,14 +34,12 @@ public class BurgerTest {
 
     @Test
     public void checkAddIngredient() {
-        Ingredient ingredient = new Ingredient(IngredientType.SAUCE, "Wooster", 1.01f);
         burger.addIngredient(ingredient);
         Assert.assertEquals(ingredient, burger.ingredients.get(0));
     }
 
     @Test
     public void checkRemoveIngredient() {
-        Ingredient ingredient = new Ingredient(IngredientType.FILLING, "Ham", 3.99f);
         burger.addIngredient(ingredient);
         burger.removeIngredient(0);
         Assert.assertEquals(0, burger.ingredients.size());
@@ -46,9 +47,8 @@ public class BurgerTest {
 
     @Test
     public void checkMoveIngredient() {
-        Ingredient ingredient1 = new Ingredient(IngredientType.FILLING, "Ham1", 1.00f);
-        Ingredient ingredient2 = new Ingredient(IngredientType.SAUCE, "Chili2", 2.00f);
-        burger.addIngredient(ingredient1);
+        Mockito.when(ingredient.getName()).thenReturn("Ham1");
+        burger.addIngredient(ingredient);
         burger.addIngredient(ingredient2);
         burger.moveIngredient(0, 1);
         Assert.assertEquals("Ham1", burger.ingredients.get(1).getName());
